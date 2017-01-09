@@ -2,9 +2,9 @@ To have Blacklight display information about a user, we are going to extend the 
 
 To start, we will mock the response directly in the methods until we can drop in an API:
 
-Add two methods to the User model
-1. `items_on_loan`
-1. `fines`
+Add two methods to the User model:
+* `items_on_loan`
+* `fines`
 
 Both should return a struct/object that responds to `total_results` for the number of results and `list` for a list of the results.
 
