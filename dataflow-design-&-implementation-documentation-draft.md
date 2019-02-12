@@ -1,6 +1,6 @@
 _The following is a rough template to use to help capture helpful documentation on this application, in particular, dataflow decisions that will effect upcoming infrastructure work._
 
-# Domain: Current Alma to Solr Indexing (Partial Updates)
+### Domain: Current Alma to Solr Indexing (Partial Updates)
 
 - **End Goal(s) of Process (in terms of systems or users, not technology selection)**:
   - ...
@@ -45,7 +45,7 @@ _The following is a rough template to use to help capture helpful documentation 
   - *How are changes to the Source=>Solr mappings using the ETL released?*:
   - *How are changes to the Source=>Solr mappings using the ETL deployed (and where)?*:
 
-# Domain: Current Alma to Solr Indexing (Full Reindex)
+### Domain: Current Alma to Solr Indexing (Full Reindex)
 
 - **End Goal(s) of Process (in terms of systems or users, not technology selection)**:
   - ...
@@ -90,7 +90,7 @@ _The following is a rough template to use to help capture helpful documentation 
   - *How are changes to the Source=>Solr mappings using the ETL released?*:
   - *How are changes to the Source=>Solr mappings using the ETL deployed (and where)?*:
 
-# Domain: Current AZ Databases Indexing (Partial Updates)
+### Domain: Current AZ Databases Indexing (Partial Updates)
 
 - **End Goal(s) of Process (in terms of systems or users, not technology selection)**:
   - ...
@@ -135,7 +135,7 @@ _The following is a rough template to use to help capture helpful documentation 
   - *How are changes to the Source=>Solr mappings using the ETL released?*:
   - *How are changes to the Source=>Solr mappings using the ETL deployed (and where)?*:
 
-# Domain: Current AZ Databases Indexing (Full Reindex)
+### Domain: Current AZ Databases Indexing (Full Reindex)
 
 - **End Goal(s) of Process (in terms of systems or users, not technology selection)**:
   - ...
