@@ -1,4 +1,4 @@
-_The following is a rough template to use to help capture helpful documentation on this application, in particular, dataflow decisions that will effect upcoming infrastructure work._
+_The following is a rough template to use to help capture helpful documentation on this application, in particular, dataflow decisions that will effect upcoming infrastructure work. Eventually informs & is informed by data infrastructure documented here: https://github.com/tulibraries/grittyOps ._
 
 ### Domain: Current Alma to Solr Indexing (Partial Updates)
 
