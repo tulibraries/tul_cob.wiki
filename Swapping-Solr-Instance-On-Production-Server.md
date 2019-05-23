@@ -31,6 +31,8 @@ If after the process above you determine that the playbook is currently set up c
   * Go to https://github.com/tulibraries/tul_cob_playbook/releases
   * click on "create new release" button
   * Tag your release against master.
+  * Title the release "Solr Swap Release (<version>)"
+  * Add the description "Swap solr instance in production."
   * Publish it.
 
 ### Deploying the swap:
@@ -42,3 +44,4 @@ We use the newly released production playbook to run the playbook against produc
 * `ansible-galaxy install -r requirements.yml`
 * Make an announcement on slack #blacklight_project channel that you are about to deploy to production.
 * Deploy change using latest tul_cob relase (v0.7.2 in this example): `ansible-playbook playbook.yml -i inventory/prod --limit=app --private-key=~/.ssh/conan_the_deployer -e rails_app_git_branch=v0.7.2`
+* Make announcement on slack that swap happened.
