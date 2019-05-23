@@ -7,7 +7,7 @@ In order to minimize the downtime associated to doing a full reindex on a produc
 ### Determining which Solr Instance is the newly indexed database:
 * Clone the tul_cob_playbook locally: `git clone git@github.com:tulibraries/tul_cob_playbook.git`
 * cd into the repository directory
-* pull the latest master branch: `git pull origin qa`
+* pull the latest master branch: `git pull origin master`
 * Open up `./inventory/prod/hosts`
 * Note that under the `[solr]` variable there are two definitions one of which is commented out.
 * What you want to do is verify that the commented out one is the newly indexed Solr instance:
@@ -19,41 +19,19 @@ In order to minimize the downtime associated to doing a full reindex on a produc
 
 ### Updating the ansible playbook (tul_cob_playbook):
 If after the process above you determine that the playbook is currently set up correctly and pointing to the non newly indexed Solr instance then you should create a PR to update the production environment solr_url to point to the new indexed.  Otherwise you can just go to the next step:
-  * Checkout a new branch off of qa: `git checkout -b swap-production-solr`
+  * Checkout a new branch off of master: `git checkout -b swap-production-solr`
   * open `./inventory/prod/hosts`
   * Under the `[solr]` tag... comment out the line that points to the current Solr instance.
   * Uncomment out the line that points to the newly indexed Solr instance.
   * Commit your changes.
   * Create a new PR.
-  * Once PR is merged ... create a new PR with the same changes but against master.
-    * `git checkout origin master`
-    * make sure you have latest master changes: `git pull origin master`
-    * get latest merged changes to the qa branch: `git fetch origin qa`
-    * Checkout a new staging branch to merge against master.  It should have the name of whatever the next release will be (so if the next release is v0.1.0` then you could checkout something like `git checkout -b rc-v0.1.0`.
-    * Cherry pick the swap commit. `git cherry-pick <commit_sha>`
-    * Push the release candidate to github.
-    * Create a PR against master.
-    * Then once that gets merged we create a release for the playbook.
+  * Once merged create a new release
 
 ## Create a release for the playbook
   * Go to https://github.com/tulibraries/tul_cob_playbook/releases
   * click on "create new release" button
   * Tag your release against master.
   * Publish it.
- 
-### Update the airflow playbook (ansible-airflow-playbook)
-Currently there is no way to coordinate the value for the solr url that tul_cob_playbook has and the solr_uri that ansible-playbook-airflow has. Therefore we need to create PRs similar to what we did previously to update this value for the ansible-airflow-playbook production environment.
-Make the following changes only if you determined it's required (i.e. prod solr_uri for ansible-playbook-airflow is not the same as above).
-  * Clone the repository git@github.com:tulibraries/ansible-playbook-airflow.git
-  * cd into ansible-playbook-airflow repo.
-  * git checkout qa
-  * git pull origin qa
-  * git checkout -b update-prod-solr-uri
-  * Update the solr_uri variable in `airflow_connections:conn_uri` to match the changes we did for tul_cob_playbook.
-  * Commit and push branch to github.
-  * Create a PR against the qa branch.
-
-(TODO): Do we need to create a deployment for this update?
 
 ### Deploying the swap:
 We use the newly released production playbook to run the playbook against production but we limit it to the app so that we deploy the change to production.
