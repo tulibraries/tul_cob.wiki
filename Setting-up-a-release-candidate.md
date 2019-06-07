@@ -1,4 +1,9 @@
-This document describes the process for moving commits that are in the `qa` branch into the master branch in order to stage the next release.  This process requires a rebase of the `qa` branch which can then be used to create a release candidate PR. The process can be broken down into 3 stages: rebasing of the qa branch; creating a release candidate branch; creating a release candidate.
+This document describes the process for moving commits that are in the `qa` branch into the master branch in order to stage the next release.  This process requires a rebase of the `qa` branch which can then be used to create a release candidate PR. The process can be broken down into several stages: cleaning up github PR state; rebasing of the qa branch; creating a release candidate branch; creating a release candidate.
+
+## Cleaning up PR state
+To minimize the amount of headache that is potentially caused by the rebase of the qa branch we should merge all the work (including WIP) into the qa branch and put a morritorium on new PRs until after the qa branch has been rebased.
+* Make an announcement on slack that no new PRs should be created unless it's to merge WIP into into qa.
+* Merge all PRs
 
 ## Rebasing the qa branch;
 For this part of the process what we are trying to do is to move all the commits that will not be part of the release candidate to the bottom of the base, so that when the commits get rebased they appear closer to the top of the new branch. Thus, making it easier to create a release candidate branch that does not include any code that is  not ready to deploy.
@@ -54,4 +59,6 @@ order.
     * `git checkout qa`
     * `git reset --hard qa-new`
     * `git push origin qa -f`
+
+* Make an announcement on slack that PR moritorium on qa branch is lifted.
 
