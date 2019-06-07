@@ -2,14 +2,14 @@ This document describes the process for moving commits that are in the `qa` bran
 
 ## Cleaning up PR state
 To minimize the amount of headache that is potentially caused by the rebase of the qa branch we should merge all the work (including WIP) into the qa branch and put a morritorium on new PRs until after the qa branch has been rebased.
-* Make an announcement on slack that no new PRs should be created unless it's to merge WIP into into qa.
+* Make an announcement on slack that no new PRs should be created unless it's to merge WIP into `qa`.
 * Merge all PRs
 
 ## Rebasing the qa branch;
 For this part of the process what we are trying to do is to move all the commits that will not be part of the release candidate to the bottom of the base, so that when the commits get rebased they appear closer to the top of the new branch. Thus, making it easier to create a release candidate branch that does not include any code that is  not ready to deploy.
 
 The first step is to update your local master and qa branch.
-* `cd into the tul_cob repository`
+* `cd` into the tul_cob repository
 
 ### Updating local master branch
 * `git checkout master`
@@ -37,6 +37,7 @@ order.
 * If you have to stage the change `git add <file you changed>`
 * `git rebase --continue`
 * commit the change.
+* run tests locally to make sure branch is not broken.
 
 ## Creating a release candidate branch
 * `git log` to list out the commit history for the current branch.
@@ -51,6 +52,13 @@ order.
 * Ask devops team to run a full reindex on the stage code
 * Ask project manager to review the stage environment
 * If no changes are require then tag the release.
+
+### Redo process
+If the release candidate requires you to redo the process then the following steps may be taken.
+* `git checkout qa-next`
+* `git reset --hard qa`
+* `git rebase -i master`
+* continue from (Fixing rebase conflicts.)
 
 ## Update the qa branch with the new qa branch.
 * If the above process required some additional changes to master in order to be fix determine if those need to be included in the new qa.
