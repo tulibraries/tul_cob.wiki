@@ -63,7 +63,7 @@ If the release candidate requires you to redo the process then the following ste
 ## Update the qa branch with the new qa branch.
 * If the above process required some additional changes to master in order to be fix determine if those need to be included in the new qa.
   * If so rebase the new qa against the new master.
-  * If not replace the old qa with qa-new
+  * If not replace the old qa with qa-next
     * `git checkout qa`
     * `git reset --hard qa-new`
     * `git push origin qa -f`
