@@ -3,10 +3,55 @@ This document describes the process for moving commits that are in the `qa` bran
 ## Rebasing the qa branch;
 For this part of the process what we are trying to do is to move all the commits that will not be part of the release candidate to the bottom of the base, so that when the commits get rebased they appear closer to the top of the new branch. Thus, making it easier to create a release candidate branch that does not include any code that is  not ready to deploy.
 
+The first step is to update your local master and qa branch.
 * `cd into the tul_cob repository`
+
+### Updating local master branch
+* `git checkout master`
+* `git pull origin master`
+
+### Updating local qa branch
 * `git checkout qa`
 * `git fetch origin qa`
 * `get reset --hard FETCH_HEAD`
 
 _The reason we do a reset instead of `git pull origin qa` is that the `qa` branch has potentially been rebased and the local version is not the current version.  This scenario is unlikely but, why risk it._
+
+## Begin the rebasing process
+* `git checkout -b qa-next`
+_The reason we checkout a new branch off of qa is that we want to be able to undo any messes in case that the rebase fails_
+* `git rebase -i master`
+* In the rebase editor grab the commits that we want not to release and bring them to the bottom but keep the.
+order.
+* Once you are done editing the order make a copy of your work so that you can get back to it if something goes wrong.
+* Save your work and close the editor (Git will try to apply your changes as you describe).
+
+### Fixing rebase conflicts.
+* You may need to fix some rebase conflicts as git tries to apply the changes you defined in the step above.
+* Make the change.
+* If you have to stage the change `git add <file you changed>`
+* `git rebase --continue`
+* commit the change.
+
+## Creating a release candidate branch
+* `git log` to list out the commit history for the current branch.
+* Find the last commit in the copy of the rebase file that you want to include in the release.
+* Note the commit hash for that commit
+* `git checkout -b rc-<v0.7.4> <commit hash from above>`
+* `git push origin rc-v0.7.4`
+* Create a pull request against the master branch.
+
+## Creating a release candiate
+* Once the above PR greens and is fixed if required we merge that (we MUST NOT do a squash merge)
+* Ask devops team to run a full reindex on the stage code
+* Ask project manager to review the stage environment
+* If no changes are require then tag the release.
+
+## Update the qa branch with the new qa branch.
+* If the above process required some additional changes to master in order to be fix determine if those need to be included in the new qa.
+  * If so rebase the new qa against the new master.
+  * If not replace the old qa with qa-new
+    * `git checkout qa`
+    * `git reset --hard qa-new`
+    * `git push origin qa -f`
 
