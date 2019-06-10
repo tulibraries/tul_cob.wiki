@@ -61,11 +61,11 @@ If the release candidate requires you to redo the process then the following ste
 * continue from (Fixing rebase conflicts.)
 
 ## Update the qa branch with the new qa branch.
-* If the above process required some additional changes to master in order to be fix determine if those need to be included in the new qa.
+* If the above process required some additional changes to master in order to be fix determine if those need to be included in the `qa-next`.
   * If so rebase the new qa against the new master.
   * If not replace the old qa with qa-next
     * `git checkout qa`
-    * `git reset --hard qa-new`
+    * `git reset --hard qa-next`
     * `git push origin qa -f`
 
 * Make an announcement on slack that PR moritorium on qa branch is lifted.
