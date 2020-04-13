@@ -1,4 +1,3 @@
-# Process for setting up a full reindex of the catalog
 ## Step 1: Alma Publishing Profile
 The first step is to republish the Blacklight publishing profile.  The directions can be found here: [Alma Publishing Profiles](https://tulibdev.atlassian.net/wiki/spaces/SAD/pages/18756018/Alma+Publishing+Profiles).  It is important to click on **Republish** when setting up a full reindex.  If you click run, it only exports an incremental update of new/updated/deleted records. This usually takes about 24 hours to complete.  You will receive email confirmation when the job is finished.
 
