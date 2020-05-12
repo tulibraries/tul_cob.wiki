@@ -1,3 +1,5 @@
+[DEPRECATED] new docs will be in `/doc` of the repo.
+
 This document describes how to create a new tag for the tul_cob project.  This is required when we wan to deploy a change to production.
 
 * Go to the release pages on tul_cob: https://github.com/tulibraries/tul_cob/releases
